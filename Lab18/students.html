@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Database</title>
+</head>
+<body>
+    <h1>Student Database</h1>
+    <input type="text" id="name">
+    <input type="number" id="grade">
+    <br>
+    <button id="push">Push Data</button>
+    <br>
+    <button id="get">Get Data</button>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script>
+    // Firebase configuration
+    const firebaseConfig = {
+        apiKey: "AIzaSyDIcJyH29Pk7rRzrZVYu-z9wjCOjAMj8Zg",
+        authDomain: "studentdatabase-8ccb7.firebaseapp.com",
+        projectId: "studentdatabase-8ccb7",
+        storageBucket: "studentdatabase-8ccb7.firebasestorage.app",
+        messagingSenderId: "517557375544",
+        appId: "1:517557375544:web:b4f502d0b23f719fa20ccd"
+    };
+    // Connect to Firebase
+    firebase.initializeApp(firebaseConfig);
+    // Connect to Firestore
+    const db = firebase.firestore();
+    const auth = firebase.auth();
+
+    const name = document.getElementById('name');
+    const grade = document.getElementById('grade');
+    const push = document.getElementById("push");
+    const get = document.getElementById("get");
+    push.addEventListener('click', async function(event) {
+    try {
+        const docRef = await db.collection('students').add({
+            name: name.value, // assuming you declared name and have user name input inside it
+            grade: grade.value, //assuming you declared grade and have grade retrived by user inside it
+            pass: grade.value > 50 ? 'pass' : 'fail'
+        });
+
+        alert('Your data saved successfully');
+    } catch (error) {
+        console.error("Firebase error:", error);
+        alert("Could not save your data.");
+    }
+    });
+    get.addEventListener('click', async function(event) {
+
+    try {
+
+        const snapshot = await db.collection('students').get();
+
+        snapshot.forEach(doc => {
+
+            console.log(`Name: ${doc.data().name}
+            Grade: ${doc.data().grade}
+            Pass: ${doc.data().pass}`);
+
+        });
+
+        } catch (error) {
+
+        console.error("Firebase error:", error);
+        alert("Could not retrieve your data.");
+
+        }
+
+    });
+    </script>
+</body>
+</html>
